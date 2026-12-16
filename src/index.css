@@ -1,3 +1,50 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+
+@theme {
+    --font-sans: "Poppins", sans-serif;
+
+    --color-primary: #b88e2f;
+    --color-primary-hover: #997524;
+
+    /* Text Colors */
+    --color-heading: #333333;
+    --color-body: #666666;
+    --color-muted: #898989;
+    --color-dark: #000000;
+
+    /* Background Colors */
+    --color-cream: #fff3e3;
+    --color-light: #f4f5f7;
+
+    /* Border Colors */
+    --color-border: #d9d9d9;
+
+    /* Status Colors */
+    --color-success: #2ec1ac;
+    --color-sale: #e97171;
+
+    /* Container */
+    --container-site: 1240px;
+}
+
+@layer base {
+    body {
+        @apply bg-white font-sans text-base text-body;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply text-heading;
+    }
+
+    button:not(:disabled) {
+        cursor: pointer;
+    }
+}
