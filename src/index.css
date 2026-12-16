@@ -1,50 +1,38 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  body {
+    @apply bg-white font-sans text-base text-body;
+  }
 
-@theme {
-    --font-sans: "Poppins", sans-serif;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-heading;
+  }
 
-    --color-primary: #b88e2f;
-    --color-primary-hover: #997524;
-
-    /* Text Colors */
-    --color-heading: #333333;
-    --color-body: #666666;
-    --color-muted: #898989;
-    --color-dark: #000000;
-
-    /* Background Colors */
-    --color-cream: #fff3e3;
-    --color-light: #f4f5f7;
-
-    /* Border Colors */
-    --color-border: #d9d9d9;
-
-    /* Status Colors */
-    --color-success: #2ec1ac;
-    --color-sale: #e97171;
-
-    /* Container */
-    --container-site: 1240px;
+  button:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
-@layer base {
-    body {
-        @apply bg-white font-sans text-base text-body;
-    }
+@layer components {
+  nav a {
+    @apply text-dark font-medium transition-all duration-300 pb-1 border-b-2 border-b-transparent;
+  }
 
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        @apply text-heading;
-    }
+  nav a:hover {
+    @apply text-primary;
+  }
+}
 
-    button:not(:disabled) {
-        cursor: pointer;
-    }
+nav a.active {
+  @apply text-primary border-b-primary;
 }

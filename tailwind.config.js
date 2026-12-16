@@ -4,13 +4,16 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["Poppins", "sans-serif"],
+      },
+
       colors: {
-        primary: {
-          DEFAULT: "#b88e2f",
-          hover: "#997524",
-        },
+        primary: "#b88e2f",
+        "primary-hover": "#997524",
         heading: "#333333",
         body: "#666666",
         muted: "#898989",
@@ -21,13 +24,12 @@ export default {
         success: "#2ec1ac",
         sale: "#e97171",
       },
-      fontFamily: {
-        sans: ["Poppins", "sans-serif"],
-      },
+
       maxWidth: {
         site: "1240px",
       },
     },
   },
+
   plugins: [],
-}
+};
