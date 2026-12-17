@@ -1,13 +1,14 @@
 import { Link } from "react-router";
 import Container from "../components/common/Container";
 import { heroData} from "../data/homepage";
-import CategoryCard from "../components/home/CategoryCard";
+import CategoryCard from "../components/common/CategoryCard";
+import RoomInspiration from "../components/common/RoomInspiration";
 
 const Home = () => {
 
   return (
     <>
-      <section className="relative flex min-h-[500px] items-end overflow-hidden py-10 md:min-h-[600px] md:items-center lg:min-h-[700px] xl:min-h-[800px]">
+      <section className="home-banner relative flex min-h-[500px] items-end overflow-hidden py-10 md:min-h-[600px] md:items-center lg:min-h-[700px] xl:min-h-[800px]">
         <img
           src={heroData?.image}
           alt={heroData?.image}
@@ -39,7 +40,7 @@ const Home = () => {
         </Container>
       </section>
 
-      <section className="py-10 md:py-14 lg:py-16">
+      <section className="browse-range relative py-10 md:py-14 lg:py-16">
         <Container>
           <div className="mb-8 text-center md:mb-12 lg:mb-16">
             <h2 className="text-2xl font-bold text-heading md:text-3xl lg:text-[32px]">
@@ -51,11 +52,13 @@ const Home = () => {
             </p>
           </div>
 
-          <div className="mx-auto grid max-w-[1110px] grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
+          <div className="mx-auto grid w-full grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
             <CategoryCard/>
           </div>
         </Container>
       </section>
+
+      <RoomInspiration/>
     </>
   );
 };

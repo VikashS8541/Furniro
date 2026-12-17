@@ -23,6 +23,7 @@ export default {
         border: "#d9d9d9",
         success: "#2ec1ac",
         sale: "#e97171",
+        inspiration: "#FCF8F3",
       },
 
       maxWidth: {

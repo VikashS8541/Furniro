@@ -40,3 +40,158 @@
 nav a.active {
   @apply text-primary border-b-primary;
 }
+
+
+/* Align left content with the site container (max 1240px) while the slider bleeds to the right edge */
+.room-inspiration-grid {
+  padding-left: max(1rem, calc((100% - 1240px) / 2 + 1rem));
+  padding-right: 1rem;
+}
+
+@media (min-width: 768px) {
+  .room-inspiration-grid {
+    padding-left: max(1.5rem, calc((100% - 1240px) / 2 + 1.5rem));
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .room-inspiration-grid {
+    padding-left: max(2rem, calc((100% - 1240px) / 2 + 2rem));
+    padding-right: 0;
+  }
+}
+
+/* Caption visible only on the active card */
+.room-slider .room-caption {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.room-slider .swiper-slide-active .room-caption {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* .swiper prefix: Swiper's own .swiper { padding: 0 } loads later and would otherwise win */
+.room-slider.swiper {
+  padding-bottom: 56px;
+}
+
+.room-slider.swiper .swiper-pagination {
+  bottom: 12px;
+}
+
+.room-slider .swiper-slide {
+  width: 85%;
+  height: 400px;
+}
+
+.room-slider .swiper-button-next,
+.room-slider .swiper-button-prev {
+  width: 48px;
+  height: 48px;
+  background: white;
+  border-radius: 50%;
+  color: #b88e2f;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 10%);
+  --swiper-navigation-size: 18px;
+  display: none;
+}
+
+.room-slider .swiper-button-next{
+      display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.room-slider .swiper-button-next svg{
+     height: 20px;
+    width: 20px;
+}
+
+.room-slider .swiper-pagination-bullet {
+  width: 11px;
+  height: 11px;
+  background: #d8d8d8;
+  opacity: 1;
+  margin: 0 10px !important;
+}
+
+.room-slider .swiper-pagination-bullet-active {
+  background: #b88e2f;
+  outline: 1px solid #b88e2f;
+  outline-offset: 6px;
+}
+
+
+@media (min-width: 768px) {
+  .room-slider .swiper-slide {
+    width: 372px;
+    height: 486px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .room-slider.swiper {
+    overflow: visible;
+    padding-bottom: 0;
+    clip-path: inset(-20px -100vw -20px 0);
+  }
+
+  .room-slider .swiper-slide {
+    width: 404px;
+    height: 582px;
+  }
+
+  .room-slider .swiper-slide > div {
+    height: 486px;
+    width: 372px;
+    max-width: 100%;
+    transition: height 0.5s ease, width 0.5s ease;
+  }
+
+  .room-slider .swiper-slide-active > div {
+    width: 100%;
+    height: 582px;
+  }
+
+  /* Next arrow sits on the right edge of the 2nd card, vertically centred on the active card */
+  /* (.swiper prefix raises specificity above Swiper's own .swiper-horizontal rules) */
+  .room-slider.swiper .swiper-button-next {
+    right: auto;
+    left: 772px;
+    top: 291px;
+    margin-top: -24px;
+  }
+
+  /* Slides are 404px wide but non-active cards are 372px, which leaves a 56px gap.
+     Pull the slides after the next one left by 32px each (cumulative) so every gap is 24px. */
+  .room-slider .swiper-slide {
+    transition: transform 0.7s ease;
+  }
+
+  .room-slider .swiper-slide-active + .swiper-slide + .swiper-slide {
+    transform: translateX(-32px);
+  }
+
+  .room-slider .swiper-slide-active + .swiper-slide + .swiper-slide + .swiper-slide {
+    transform: translateX(-64px);
+  }
+
+  .room-slider .swiper-slide-active + .swiper-slide + .swiper-slide + .swiper-slide + .swiper-slide {
+    transform: translateX(-96px);
+  }
+
+  .room-slider .swiper-slide-active + .swiper-slide + .swiper-slide + .swiper-slide + .swiper-slide + .swiper-slide {
+    transform: translateX(-128px);
+  }
+
+  .room-slider .swiper-pagination {
+    bottom: 36px !important;
+    left: 428px !important;
+    width: auto !important;
+  }
+}
+
