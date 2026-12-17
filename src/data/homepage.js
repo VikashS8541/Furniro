@@ -6,7 +6,15 @@ import innerPeace from "../assets/images/room-inner-peace.webp";
 import brightDining from "../assets/images/room-bright-dining.webp";
 import familyTable from "../assets/images/room-family-table.webp";
 import softRetreat from "../assets/images/room-soft-retreat.webp";
-
+import gallery1 from "../assets/images/gallery-armchair.webp";
+import gallery2 from "../assets/images/gallery-bedroom.webp";
+import gallery3 from "../assets/images/gallery-brick.webp";
+import gallery4 from "../assets/images/gallery-desk.webp";
+import gallery5 from "../assets/images/gallery-dining.webp";
+import gallery6 from "../assets/images/gallery-frame.webp";
+import gallery7 from "../assets/images/gallery-kitchen.webp";
+import gallery8 from "../assets/images/gallery-stools.webp";
+import gallery9 from "../assets/images/room-bright-dining.webp";
 
 
 
@@ -69,5 +77,54 @@ export const roomData = [
     category: "Dining Room",
     image: familyTable,
     slug: "dining",
+  },
+];
+
+
+export const galleryData = [
+  {
+    id: 1,
+    image: gallery1,
+    alt: "gallery-armchair",
+  },
+  {
+    id: 2,
+    image: gallery2,
+    alt: "gallery-bedroom",
+  },
+  {
+    id: 3,
+    image: gallery3,
+    alt: "gallery-brick",
+  },
+  {
+    id: 4,
+    image: gallery4,
+    alt: "gallery-desk",
+  },
+  {
+    id: 5,
+    image: gallery5,
+    alt: "gallery-dining",
+  },
+  {
+    id: 6,
+    image: gallery6,
+    alt: "gallery-frame",
+  },
+  {
+    id: 7,
+    image: gallery7,
+    alt: "gallery-kitchen",
+  },
+  {
+    id: 8,
+    image: gallery8,
+    alt: "gallery-stools",
+  },
+  {
+    id: 9,
+    image: gallery9,
+    alt: "room-bright-dining",
   },
 ];

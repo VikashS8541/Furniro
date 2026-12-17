@@ -14,7 +14,7 @@ const SwiperSliderRoom = ({item}) => {
       <div className="room-caption absolute bottom-6 left-6 flex items-end">
         <div className="bg-white/80 px-6 py-7 backdrop-blur-sm">
           <div className="flex items-center gap-2 text-base font-medium text-body">
-            <span>{item?.id}</span>
+            <span>{String(item?.id).padStart(2, "0")}</span>
             <span className="h-px w-7 bg-body"></span>
             <span>{item?.category}</span>
           </div>

@@ -1,10 +1,17 @@
 import { Link } from "react-router";
 import Container from "../components/common/Container";
-import { heroData} from "../data/homepage";
+import { heroData } from "../data/homepage";
 import CategoryCard from "../components/common/CategoryCard";
 import RoomInspiration from "../components/common/RoomInspiration";
+import GalleryShow from "../components/common/GalleryShow";
+import { categoryData } from "../data/homepage";
+import { products } from "../data/products";
+import ProductGrid from "../components/common/ProductGrid";
 
 const Home = () => {
+
+// Slice the our products and show only 8 items
+const homeProducts = products.slice(0,8);
 
   return (
     <>
@@ -53,12 +60,35 @@ const Home = () => {
           </div>
 
           <div className="mx-auto grid w-full grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
-            <CategoryCard/>
+            {categoryData.map((category) => (
+              <CategoryCard category={category} />
+            ))}
           </div>
         </Container>
       </section>
 
-      <RoomInspiration/>
+      <section className="pb-10 md:pb-14 lg:pb-16">
+        <Container>
+          <h2 className="mb-8 text-center text-3xl font-bold text-heading lg:text-[40px] lg:leading-[1.2]">
+            Our Products
+          </h2>
+
+          <ProductGrid products={homeProducts} />
+
+          <div className="mt-8 flex justify-center">
+            <Link
+              to="/shop"
+              className=" text-center border border-primary bg-white px-8 py-3 font-semibold text-primary transition-colors duration-300 hover:bg-primary hover:text-white"
+            >
+              Show More
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      <RoomInspiration />
+
+      <GalleryShow />
     </>
   );
 };
