@@ -6,7 +6,7 @@
 
 @layer base {
   body {
-    @apply bg-white font-sans text-base text-body;
+    @apply bg-white font-sans text-base text-dark;
   }
 
   h1,
@@ -26,6 +26,10 @@
 @layer components {
   nav a {
     @apply text-dark font-medium transition-all duration-300 pb-1 border-b-2 border-b-transparent;
+  }
+
+  #extra-icons svg {
+    @apply stroke-dark;
   }
 
   nav a:hover {

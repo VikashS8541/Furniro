@@ -37,10 +37,26 @@ export const extraIcons = [
   },
   {
     icon: Heart,
-    link: "/",
+    link: "/wishlist",
   },
   {
     icon: ShoppingCart,
-    link: "/",
+    link: "/cart",
   },
 ];
+
+export const helpMenu = [
+  {
+    name:"Payment Options",
+    link:"/payment-options"
+  },
+  {
+    name:"Returns",
+    link:"/returns"
+  },
+  {
+    name:"Privacy Policies",
+    link:"/privacy-policy"
+  },
+
+]

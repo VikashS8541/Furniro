@@ -49,7 +49,7 @@ const Header = () => {
             overflow-y-auto
             transition-all ease-in-out
             lg:static lg:h-auto lg:w-auto lg:max-w-none
-            lg:flex-row lg:items-center lg:gap-8
+            lg:flex-row lg:items-center lg:gap-14
             lg:overflow-visible lg:p-0 lg:translate-x-0
             lg:visible lg:transition-none
             ${menuToggle ? "translate-x-0 visible" : "translate-x-full invisible"}
@@ -87,7 +87,7 @@ const Header = () => {
 
         <div
           id="extra-icons"
-          className="ml-auto mr-2 lg:ml-0 lg:mr-0 extra-link-icons flex items-center gap-4"
+          className="ml-auto mr-2 lg:ml-0 lg:mr-0 extra-link-icons flex items-center gap-6"
         >
           {extraIcons.map((item, id) => {
             const Icon = item.icon;
@@ -101,7 +101,7 @@ const Header = () => {
                 }`}
                 onClick={closeMenu}
               >
-                <Icon size={24} strokeWidth={1.5} />
+                <Icon size={28} strokeWidth={1.5} />
               </Link>
             );
           })}
