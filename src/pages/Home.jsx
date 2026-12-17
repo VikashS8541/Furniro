@@ -1,9 +1,63 @@
-import React from 'react'
+import { Link } from "react-router";
+import Container from "../components/common/Container";
+import { heroData} from "../data/homepage";
+import CategoryCard from "../components/home/CategoryCard";
 
 const Home = () => {
-  return (
-    <div>Home</div>
-  )
-}
 
-export default Home
+  return (
+    <>
+      <section className="relative flex min-h-[500px] items-end overflow-hidden py-10 md:min-h-[600px] md:items-center lg:min-h-[700px] xl:min-h-[800px]">
+        <img
+          src={heroData?.image}
+          alt={heroData?.image}
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover object-[35%_center] md:object-center"
+        />
+
+        <Container className="relative z-10 flex justify-end">
+          <div className="w-full rounded-[10px] bg-cream px-6 py-8 md:w-[60%] md:px-8 md:py-10 lg:w-1/2 lg:px-10 lg:pt-16 lg:pb-10">
+            <span className="text-sm font-semibold tracking-[3px] text-heading md:text-base">
+              {heroData?.subtitle}
+            </span>
+
+            <h1 className="mt-2 text-3xl leading-[1.25] font-semibold text-primary md:text-4xl md:leading-[1.25] lg:text-[52px] lg:leading-[1.2]">
+              {heroData?.title}
+            </h1>
+
+            <p className="mt-4 text-base leading-[2.5] font-medium text-heading lg:text-lg">
+              {heroData?.description}
+            </p>
+
+            <Link
+              to={heroData?.buttonLink}
+              className="mt-4 inline-flex items-center justify-center bg-primary px-10 py-4 text-base font-bold text-white uppercase transition-colors duration-300 hover:bg-primary-hover lg:mt-8 lg:px-[60px] lg:py-4"
+            >
+              {heroData?.buttonText}
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-10 md:py-14 lg:py-16">
+        <Container>
+          <div className="mb-8 text-center md:mb-12 lg:mb-16">
+            <h2 className="text-2xl font-bold text-heading md:text-3xl lg:text-[32px]">
+              Browse The Range
+            </h2>
+
+            <p className="mt-2 text-base text-body md:text-lg lg:text-xl">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            </p>
+          </div>
+
+          <div className="mx-auto grid max-w-[1110px] grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
+            <CategoryCard/>
+          </div>
+        </Container>
+      </section>
+    </>
+  );
+};
+
+export default Home;

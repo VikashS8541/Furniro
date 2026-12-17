@@ -23,7 +23,7 @@ const Header = () => {
   const UserIcon = userIcon?.icon;
 
   return (
-    <header className="relative z-50 border-b border-border bg-white">
+    <header className="z-50 border-b border-border bg-white fixed top-0 w-full">
       <Container className="flex items-center justify-between py-6">
         <Link className="flex items-center gap-2" to="/">
           <img src={logo} alt="Header Logo" />
